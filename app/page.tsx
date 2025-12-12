@@ -3,6 +3,7 @@ import { ArrowRight, CalendarDays, LayoutGrid, Bell, Sparkles, SlidersHorizontal
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { EventCard, EventCardData } from "@/components/shared/event-card";
 
 const features = [
   {
@@ -42,43 +43,48 @@ const features = [
   },
 ];
 
+const events: EventCardData[] = [
+  {
+    id: 1,
+    title: "Baku Tech Meetup",
+    category: "Tech",
+    date: "March 22, 2025",
+    time: "18:30",
+    location: "ADA University, Baku",
+    description:
+      "A community-driven meetup for developers, designers, and startup founders. Talks, networking and coffee.",
+    price: "Free",
+    phone: "+994 50 123 45 67",
+  },
+  {
+    id: 2,
+    title: "Live Jazz Night",
+    category: "Music",
+    date: "March 28, 2025",
+    time: "20:00",
+    location: "Rotunda Jazz Club",
+    description:
+      "An intimate evening of live jazz featuring local and international artists.",
+    price: "₼25",
+    phone: "+994 50 123 45 67",
+  },
+  {
+    id: 3,
+    title: "Design Thinking Workshop",
+    category: "Workshop",
+    date: "April 3, 2025",
+    time: "14:00",
+    location: "Landmark Business Center",
+    description:
+      "Hands-on workshop focused on problem solving, UX thinking and product ideation.",
+    price: "₼40",
+    phone: "+994 50 123 45 67",
+  },
+];
+
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      {/* Navbar */}
-      <header className="border-b bg-background/80 backdrop-blur-sm sticky top-0 z-20">
-        <div className="container mx-auto flex items-center justify-between py-4">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-xl bg-primary/10 flex items-center justify-center">
-              <span className="text-sm font-bold text-primary">E</span>
-            </div>
-            <span className="font-semibold text-lg">Eventory</span>
-          </div>
-
-          <nav className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
-            <a href="#features" className="hover:text-foreground transition-colors">
-              Features
-            </a>
-            <a href="#how-it-works" className="hover:text-foreground transition-colors">
-              How it works
-            </a>
-            <a href="#cta" className="hover:text-foreground transition-colors">
-              For organizers
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm">
-              Log in
-            </Button>
-            <Button size="sm">
-              Get started
-              <ArrowRight className="ml-1.5 h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      </header>
-
+    <div>
       {/* Hero */}
       <main className="flex-1">
         <section className="border-b">
@@ -180,6 +186,26 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+          </div>
+        </section>
+
+        <section id="events" className="py-16 md:py-24 border-b">
+          <div className="container mx-auto space-y-8">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+                Upcoming events on Eventory
+              </h2>
+              <p className="mt-3 text-muted-foreground">
+                A curated selection of events hosted by our partner organizers.
+                Want your event featured here? Just give us a call.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {events.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
             </div>
           </div>
         </section>
@@ -290,17 +316,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-      <footer className="border-t py-6">
-        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
-          <span>© {new Date().getFullYear()} Eventory. All rights reserved.</span>
-          <div className="flex gap-4">
-            <button className="hover:text-foreground">Privacy</button>
-            <button className="hover:text-foreground">Terms</button>
-            <button className="hover:text-foreground">Contact</button>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
